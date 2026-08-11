@@ -1,72 +1,65 @@
 ---
-title: "Project Analysis Plan"
-author: AUTHOR NAME
+title: "CTmax Start Temperature - Analysis Plan"
 date: last-modified
 date-format: "YYYY-MM-DD"
 language: 
   title-block-published: "Updated"
-toc: true
+toc: false
 format:
   html:
     anchor-sections: false
     other-links:
       - text: Project Repo
-        href: https://github.com/ZoopEcoEvo
+        href: https://github.com/ZoopEcoEvo/CTmax_start_temp
 ---
 
 ## Project Description
 
-This document should be used to outline the analysis plan for a project. It is most useful for this to be completed in full before a project is officially started, but may benefit from information obtained during preliminary trials.
+This project examines how the temperature at the beginning of a CTmax assay affects the observed upper thermal limit of several species of freshwater copepod.
 
 ## Questions, Objectives, Hypotheses
 
-This section should list all of the questions and objectives for the project. Remember to keep them SMART:
+Previous work has shown that CTmax may increase with start temperature, but this may be driven by confounding factors like dehydration or starvation. Further, theory suggests that start temperature should have minimal effects below the critical temperature (where damage accumulation outpaces damage repair processes.
 
--   Specific
-
--   Measurable
-
--   Assignable (who's going to do the work?)
-
--   Realistic
-
--   Time-bounded
-
-It is also helpful to number the questions / objectives.
+Our main question is whether we see an increase in CTmax with start temperature. We hypothesize that start temperature will not influence CTmax in copepods (small aquatic ectotherms with relatively high starvation tolerance), when the start temperatures are (assumed to be) below the critical temperature.
 
 ## Variable Descriptions
 
-| Variable Name              | Variable Description                  | Response or Explanatory?     | Relevant Question or Objective                                            | Data Type                                  | Units                        | Expected Range                | How are zeros and missing data recorded?     |
-|---------|---------|---------|---------|---------|---------|---------|---------|
-| Short but descriptive name | Thorough description of the variable  | AKA dependent or independent | Which of the stated research questions or objectives is this related to?  | Numeric, categorical, ordinal factor, etc. | Units values are recorded in | If known - can be approximate | Important - no empty cells in the data files |
+| Variable Name            | Variable Description                                                                                                    | Response or Explanatory? | Data Type   | Units      | Expected Range                                                                 | How are zeros and missing data recorded?                                |
+|:----------|-----------|-----------|:----------|-----------|:----------|-----------|
+| Experiment date          | The date of the CTmax assay                                                                                             | Explanatory              | Date        | YYYY-MM-DD | A date during Summer and Fall 2026                                             | No missing data expected                                                |
+| Species                  | Which species was used                                                                                                  | Explanatory              | Categorical | NA         | Skistodiaptomus pallidus, Leptodiaptomus siciloides, or Onychodiaptomus birgei | No missing data expected                                                |
+| Start Temperature        | The temperature the water bath was set to when animals were added to the tubes; the start point of the temperature ramp | Explanatory              | Numerical   | °C         | 13°C through 28°C, at 3°C intervals                                            | No missing data expected                                                |
+| Acclimation Temeperature | The temperature organisms experienced before the CTmax assay                                                            | Explanatory              | Numerical   | °C         | 16°C through \~26°C                                                            | No missing data expected                                                |
+| Lab Acclimated?          | Whether the individuals were reared in lab or not                                                                       | Explanatory              | Categorical | NA         | Y or N                                                                         | No missing data expected                                                |
+| Tube                     | The tube position for the individual during the CTmax assay                                                             | Explanatory              | Categorical | NA         | 1-12                                                                           | No missing data expected                                                |
+| CTmax                    | The observed upper thermal limit; indicated by a loss of response to stimuli                                            | Response                 | Numerical   | °C         | 35°C - 40°C                                                                    | NA (indicates an individual was removed during the experiment)          |
+| Length                   | The prosome length                                                                                                      | Explanatory              | Numerical   | Millimeter | \~1 mm                                                                         | NA - Missing values will be common as not all individuals were measured |
 
 ## Study Design
 
-This section should provide a detailed description of the study design. In addition to protocols and methodological details, this section should include a detailed accounting of replication and sample sizes.
-
-Consider including a schematic or diagram. This could be an embedded image, or an encoded diagram (e.g. Quarto includes native support for [mermaid diagrams](https://quarto.org/docs/authoring/diagrams.html#overview)).
-
+CTmax assays are set up at a range of start temperatures. Adult female copepod are isolated from either the field-collected plankton sample or the laboratory culture and placed individually into tubes in the water bath and observed throughout the temperature ramp. Two assays are performed each day, one each with a low (13°C, 16°C, or 19°C) and high start temperature (22°C, 25°C, 28°C). Five individuals are used per species / lab acclimation group per start temperature.
 
 ## Statistics
 
-### Data Processing 
+### Data Processing
 
-You may need to 'clean' the data after collection. This section should describe (and explain the utility of) any planned transformations, filtering, etc.
+CTmax is expected to be relatively high in these species - we will remove outliers (CTmax values \<34°C).
 
 ### Key Summary Statistics
 
-This section will typically be short. What are the main summary statistics of interest (e.g. mean and standard error, coefficient of variation, etc.), and for which groups will you calculate these values?
+The main statistic of interest is the slope of the regression line for CTmax against start temperature (one per group).
 
 ### Statistical Tests of Hypotheses
 
-The main statistics section will outline the statistical analyses planned and how they will be interpreted to test the stated hypotheses. This includes tests of assumptions, how model fit will be evaluated, any post-hoc tests that could be needed, etc. This section should also include a brief description of any non-standard analyses, and any caveats or expected places where caution will be warranted when interpreting or extrapolating the results. Throughout this section, it is critical that the analyses described are clearly linked to the questions and hypotheses proposed above.
+Our hypothesis is that there is no effect of start temperature on CTmax (i.e. the slopes of these lines will be zero). We will test this hypothesis by fitting a linear regression to the data (formula: CTmax \~ group x start temperature). For this analysis, each group will represent one of the species and acclimation history combinations. We will include a random intercept for the tube number, to account for any potential effects of position within the water bath (e.g. uneven heating rates, etc.). An ANOVA will be used to check for significant effects of model terms on CTmax. While we expect significant differences between the groups, a significant effect of start temperature would refute our hypothesis.
 
-This section should also describe how missing values will be handled. If planned analyses are robust to missing values, state that in this section - it can be helpful to have a reminder of this after data is collected.
+In the event of a significant start temperature effect, or of a significant start temperature x group interaction, we will calculate the estimated marginal trend for each of the groups to examine how start temperature affects CTmax (using the emmeans package). A positive trend (increasing CTmax with start temperature) would fall in line with previous studies. A decreasing trend (lower CTmax at higher start temperatures) is less commonly observed, but might indicate that large changes between the acclimation temperature and start of the assay induce stress.
 
-### Alternative Approaches
+## Alternative Approaches
 
-This section should outline potential alternative approaches that could be needed (e.g. when assumptions of planned analyses are not met).
+One of the major assumptions we are making in the analyses above is that any potential patterns would be linear. If after visualizing the data there is potential non-linearity, we will use breakpoint analyses to determine where the slopes change. These breakpoints may indicate the critical temperature if they separate a zero-slope region at low temperatures from a positive slope region at higher temperatures.
 
 ## Key Figures
 
-This section is relatively speculative. It can, however, be helpful to have a section where you outline the expected tables and figures that might be important to display based on the planned questions, analyses, hypotheses, etc.
+The main figures for this project will be a set of scatter plots, one per group, showing the relationship between CTmax (on the y-axis) and assay start temperature (on the x-axis).

@@ -1,6 +1,6 @@
 Start temperature does not affect copepod CTmax
 ================
-2026-07-28
+2026-07-31
 
 - [Methods](#methods)
 - [Results](#results)
@@ -35,13 +35,13 @@ calanoid copepod.
 We ran CTmax assays starting at different temperatures for several
 species, spanning a range of prior conditions.
 
-| Species                   | Acclimation History                                     | Acclimation Temperature     |
-|---------------------------|---------------------------------------------------------|-----------------------------|
-| Skistodiaptomus pallidus  | 10 generations in laboratory culture                    | 16°C                        |
-| Skistodiaptomus pallidus  | Field collected (\<5 hours under laboratory conditions) | ~26°C                       |
-| Leptodiaptomus siciloides | \<1 week under laboratory conditions                    | 23°C                        |
-| Leptodiaptomus siciloides | 2 generations in laboratory culture                     | 16°C                        |
-| Onychodiaptomus birgei    | Field collected (\<5 hours under laboratory conditions) | Variable field temperatures |
+| Species                     | Acclimation History                                     | Acclimation Temperature     |
+|-----------------------------|---------------------------------------------------------|-----------------------------|
+| *Skistodiaptomus pallidus*  | 10 generations in laboratory culture                    | 16°C                        |
+| *Skistodiaptomus pallidus*  | Field collected (\<3 days under laboratory conditions)  | 21-25°C                     |
+| *Leptodiaptomus siciloides* | Field collected (\<1 week under laboratory conditions)  | 23°C                        |
+| *Leptodiaptomus siciloides* | 2 generations in laboratory culture                     | 16°C                        |
+| *Onychodiaptomus birgei*    | Field collected (\<5 hours under laboratory conditions) | Variable field temperatures |
 
 We followed a standard protocol for measuring CTmax in copepods.
 Briefly, a small water bath was filled with 2 L of water and adjusted to
@@ -137,7 +137,7 @@ temperature.
 ``` r
 
 ggplot(trait_data, aes(x = start_temp, y = ctmax)) + 
-  facet_grid(species~lab_acc) + 
+  facet_grid(lab_acc~species) + 
   geom_point(size = 3) + 
   geom_smooth(method = "lm") + 
   labs(y = "CTmax (°C)",
@@ -145,7 +145,7 @@ ggplot(trait_data, aes(x = start_temp, y = ctmax)) +
   theme_matt_facets()
 ```
 
-<img src="../Figures/markdown/unnamed-chunk-4-1.png" style="display: block; margin: auto;" />
+<img src="../Figures/markdown/ctmax-facets-1.png" style="display: block; margin: auto;" />
 
 This is supported by the results of a linear regression, which shows no
 relationship between CTmax and starting temperature.
@@ -153,14 +153,15 @@ relationship between CTmax and starting temperature.
 ``` r
 
 model_data = trait_data %>% 
-  mutate(ctmax_cent = scale(ctmax, center = T, scale = F),
-         start_cent = scale(start_temp, center = T, scale = F),
-         group_id = paste(species, "-", lab_acc, "lab acc", sep = " "))
+  mutate(group_id = paste(species, "-", lab_acc, "lab acc", sep = " ")) %>% 
+  group_by(group_id) %>% 
+  mutate(ctmax_cent = scale(ctmax, center = T, scale = F)[,1],
+         start_cent = scale(start_temp, center = T, scale = F)[,1])
 
 temp.model = lme4::lmer(data = model_data, 
-                ctmax ~ group_id * start_temp + (1|tube))
+                ctmax ~ group_id * start_cent + (1|tube))
 
-performance::check_model(temp.model)
+#performance::check_model(temp.model)
 ```
 
 ``` r
@@ -170,29 +171,33 @@ car::Anova(temp.model, type = "III")
 ## Analysis of Deviance Table (Type III Wald chisquare tests)
 ## 
 ## Response: ctmax
-##                         Chisq Df Pr(>Chisq)    
-## (Intercept)         8517.2097  1     <2e-16 ***
-## group_id               4.2446  2     0.1198    
-## start_temp             0.0183  1     0.8923    
-## group_id:start_temp    1.3192  2     0.5171    
+##                          Chisq Df Pr(>Chisq)    
+## (Intercept)         1.1036e+05  1     <2e-16 ***
+## group_id            3.6633e+02  2     <2e-16 ***
+## start_cent          1.9800e-02  1     0.8882    
+## group_id:start_cent 2.3605e+00  2     0.3072    
 ## ---
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 ```
 
 ``` r
 
-# emmeans::emmeans(temp.model, ~species) %>% plot() + labs(x = "Marginal Mean (°C)",
-#                                                         y = "Species") + theme_matt()
+emmeans::emmeans(temp.model, ~ group_id) %>% plot() + labs(x = "Marginal Mean (°C)",
+                                                        y = "Species") + theme_matt()
 ```
 
+<img src="../Figures/markdown/unnamed-chunk-6-1.png" style="display: block; margin: auto;" />
+
 ``` r
-# ggplot(trait_data, aes(x = species, y = ctmax)) + 
-#   geom_boxplot() + 
-#   geom_point() + 
-#   labs(x = "Species", 
-#        y = "CTmax (°C)") + 
-#   theme_matt()
+ggplot(trait_data, aes(x = species, y = ctmax, fill = lab_acc)) +
+  geom_boxplot() +
+  geom_point(position = position_dodge(width = 0.75)) +
+  labs(x = "Species",
+       y = "CTmax (°C)") +
+  theme_matt()
 ```
+
+<img src="../Figures/markdown/unnamed-chunk-7-1.png" style="display: block; margin: auto;" />
 
 Body size was measured for a subset of individuals after experiments.
 
@@ -207,7 +212,7 @@ trait_data %>%
   theme(legend.position = "right")
 ```
 
-<img src="../Figures/markdown/unnamed-chunk-9-1.png" style="display: block; margin: auto;" />
+<img src="../Figures/markdown/unnamed-chunk-8-1.png" style="display: block; margin: auto;" />
 
 ## References
 

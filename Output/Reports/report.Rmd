@@ -67,6 +67,7 @@ theme_matt_facets = function(base_size = 18,
       legend.key = element_rect(fill="transparent", colour=NA),
       text = element_text(colour = mid_text, lineheight = 1.1),
       strip.text.x = element_text(size = base_size),
+      strip.text.y = element_text(size = base_size, angle = 270),
       title = element_text(size = base_size * 1.5,
                            colour = dark_text),
       axis.text = element_text(size = base_size,
@@ -95,7 +96,7 @@ In theory, without confounding effects of other processes like dehydration and s
 We ran CTmax assays starting at different temperatures for several species, spanning a range of prior conditions.
 
 | Species                     | Acclimation History                                     | Acclimation Temperature     |
-|------------------|-----------------------------------|-------------------|
+|-------------------|-----------------------------------|-------------------|
 | *Skistodiaptomus pallidus*  | 10 generations in laboratory culture                    | 16°C                        |
 | *Skistodiaptomus pallidus*  | Field collected (\<3 days under laboratory conditions)  | 21-25°C                     |
 | *Leptodiaptomus siciloides* | Field collected (\<1 week under laboratory conditions)  | 23°C                        |
@@ -174,7 +175,7 @@ ggplot(ramp_rates, aes(x = mean_temp, y = estimate, colour = start_temp, group =
 
 There was no relationship between observed CTmax and the starting temperature.
 
-```{r}
+```{r ctmax-facets, fig.width=10, fig.height=10}
 
 ggplot(trait_data, aes(x = start_temp, y = ctmax)) + 
   facet_grid(lab_acc~species) + 
@@ -199,7 +200,7 @@ model_data = trait_data %>%
 temp.model = lme4::lmer(data = model_data, 
                 ctmax ~ group_id * start_cent + (1|tube))
 
-performance::check_model(temp.model)
+#performance::check_model(temp.model)
 
 ```
 
@@ -211,18 +212,18 @@ car::Anova(temp.model, type = "III")
 
 ```{r}
 
-# emmeans::emmeans(temp.model, ~species) %>% plot() + labs(x = "Marginal Mean (°C)",
-#                                                         y = "Species") + theme_matt()
+emmeans::emmeans(temp.model, ~ group_id) %>% plot() + labs(x = "Marginal Mean (°C)",
+                                                        y = "Species") + theme_matt()
 
 ```
 
 ```{r}
-# ggplot(trait_data, aes(x = species, y = ctmax)) + 
-#   geom_boxplot() + 
-#   geom_point() + 
-#   labs(x = "Species", 
-#        y = "CTmax (°C)") + 
-#   theme_matt()
+ggplot(trait_data, aes(x = species, y = ctmax, fill = lab_acc)) +
+  geom_boxplot() +
+  geom_point(position = position_dodge(width = 0.75)) +
+  labs(x = "Species",
+       y = "CTmax (°C)") +
+  theme_matt()
 ```
 
 Body size was measured for a subset of individuals after experiments.
