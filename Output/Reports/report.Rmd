@@ -112,7 +112,7 @@ We followed a standard protocol for measuring CTmax in copepods. Briefly, a smal
 We tracked temperature in the water bath during one replicate for each starting temperature to ensure that ramping rates behaved as expected. Temperature loggers were placed in each water bath and recorded temperature every 30 seconds (every 1 minute in some cases).
 
 ```{r}
-ggplot(comb_data, aes(x = time_point, y = temp_c, colour = start_temp, group = run)) + 
+ggplot(inc_temps, aes(x = time_point, y = temp_c, colour = start_temp, group = run)) + 
   geom_point() + 
   labs(y = "Water Temp. (°C)",
        colour = "Start Temp. (°C)", 
@@ -125,13 +125,13 @@ Ramping rates (calculated for 5 minute intervals throughout the experiment) decr
 
 ```{r}
 
-mean_temps = comb_data %>% 
+mean_temps = inc_temps %>% 
   mutate(minutes = time_point) %>% 
   drop_na(temp_c) %>% 
   group_by(start_temp, ten_min_int, run) %>% 
   summarise(mean_temp = mean(temp_c))
 
-ramp_rates = comb_data %>% 
+ramp_rates = inc_temps %>% 
   mutate(minutes = time_point) %>% 
   drop_na(temp_c) %>% 
   group_by(start_temp, ten_min_int, run) %>% 

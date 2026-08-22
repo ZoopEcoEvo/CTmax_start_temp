@@ -67,16 +67,19 @@ logger_16c_b = read.csv("Raw_data/temp_loggers/2026_06_30_16c.csv") %>%
          ten_min_int = ceiling(time_point / 5)) %>% 
   filter(ten_min_int >= 2 & ten_min_int < 25)
 
-comb_data = bind_rows(logger_16c, logger_22c, logger_25c, logger_13c, logger_28c, logger_16c_b) %>% 
+inc_temps = bind_rows(logger_16c, logger_22c, logger_25c, logger_13c, logger_28c, logger_16c_b) %>% 
   mutate(date = date(datetime), 
          run = paste(date, start_temp, sep = " : "))
 
+write.csv(inc_temps, "Output/Output_data/inc_temps.csv", row.names = F)
 
 trait_data = readr::read_csv(list.files(path = "Raw_data/ctmax_data/", 
                                         pattern = "*.csv", 
                                         full.names = TRUE),
                              show_col_types = FALSE) %>% 
   filter(ctmax > 34)
+
+write.csv(trait_data, "Output/Output_data/trait_data.csv", row.names = F)
 
 if(make_report == T){
   render(input = "Output/Reports/report.Rmd", #Input the path to your .Rmd file here
