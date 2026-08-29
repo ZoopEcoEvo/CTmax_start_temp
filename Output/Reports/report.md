@@ -1,6 +1,6 @@
 Start temperature does not affect copepod CTmax
 ================
-2026-07-31
+2026-08-29
 
 - [Methods](#methods)
 - [Results](#results)
@@ -35,13 +35,12 @@ calanoid copepod.
 We ran CTmax assays starting at different temperatures for several
 species, spanning a range of prior conditions.
 
-| Species                     | Acclimation History                                     | Acclimation Temperature     |
-|-----------------------------|---------------------------------------------------------|-----------------------------|
-| *Skistodiaptomus pallidus*  | 10 generations in laboratory culture                    | 16°C                        |
-| *Skistodiaptomus pallidus*  | Field collected (\<3 days under laboratory conditions)  | 21-25°C                     |
-| *Leptodiaptomus siciloides* | Field collected (\<1 week under laboratory conditions)  | 23°C                        |
-| *Leptodiaptomus siciloides* | 2 generations in laboratory culture                     | 16°C                        |
-| *Onychodiaptomus birgei*    | Field collected (\<5 hours under laboratory conditions) | Variable field temperatures |
+| Species | Acclimation History | Acclimation Temperature |
+|----|----|----|
+| *Skistodiaptomus pallidus* | 10 generations in laboratory culture | 16°C |
+| *Skistodiaptomus pallidus* | Field collected (\<3 days under laboratory conditions) | 21-25°C |
+| *Leptodiaptomus siciloides* | Field collected (\<1 week under laboratory conditions) | 23°C |
+| *Leptodiaptomus siciloides* | 2 generations in laboratory culture | 16°C |
 
 We followed a standard protocol for measuring CTmax in copepods.
 Briefly, a small water bath was filled with 2 L of water and adjusted to
@@ -62,7 +61,7 @@ Temperature loggers were placed in each water bath and recorded
 temperature every 30 seconds (every 1 minute in some cases).
 
 ``` r
-ggplot(comb_data, aes(x = time_point, y = temp_c, colour = start_temp, group = run)) + 
+ggplot(inc_temps, aes(x = time_point, y = temp_c, colour = start_temp, group = run)) + 
   geom_point() + 
   labs(y = "Water Temp. (°C)",
        colour = "Start Temp. (°C)", 
@@ -71,20 +70,20 @@ ggplot(comb_data, aes(x = time_point, y = temp_c, colour = start_temp, group = r
   theme(legend.position = "right")
 ```
 
-<img src="../Figures/markdown/unnamed-chunk-1-1.png" style="display: block; margin: auto;" />
+<img src="../Figures/markdown/water-temp-time-1.png" style="display: block; margin: auto;" />
 
 Ramping rates (calculated for 5 minute intervals throughout the
 experiment) decreased over time, as expected.
 
 ``` r
 
-mean_temps = comb_data %>% 
+mean_temps = inc_temps %>% 
   mutate(minutes = time_point) %>% 
   drop_na(temp_c) %>% 
   group_by(start_temp, ten_min_int, run) %>% 
   summarise(mean_temp = mean(temp_c))
 
-ramp_rates = comb_data %>% 
+ramp_rates = inc_temps %>% 
   mutate(minutes = time_point) %>% 
   drop_na(temp_c) %>% 
   group_by(start_temp, ten_min_int, run) %>% 
@@ -110,7 +109,7 @@ ggplot(ramp_rates, aes(x = ten_min_int, y = estimate, colour = start_temp, group
   theme(legend.position = "right")
 ```
 
-<img src="../Figures/markdown/unnamed-chunk-2-1.png" style="display: block; margin: auto;" />
+<img src="../Figures/markdown/water-ramp-time-1.png" style="display: block; margin: auto;" />
 
 As shown in previous work with this setup, this decrease in ramping
 rates was strongly related to the average water temperature during the
@@ -127,7 +126,7 @@ ggplot(ramp_rates, aes(x = mean_temp, y = estimate, colour = start_temp, group =
   theme(legend.position = "right")
 ```
 
-<img src="../Figures/markdown/unnamed-chunk-3-1.png" style="display: block; margin: auto;" />
+<img src="../Figures/markdown/water-ramp-temp-1.png" style="display: block; margin: auto;" />
 
 ## CTmax Data
 
@@ -137,7 +136,7 @@ temperature.
 ``` r
 
 ggplot(trait_data, aes(x = start_temp, y = ctmax)) + 
-  facet_grid(lab_acc~species) + 
+  facet_grid(lab_acc~species, scales = "free_y") + 
   geom_point(size = 3) + 
   geom_smooth(method = "lm") + 
   labs(y = "CTmax (°C)",
@@ -158,66 +157,35 @@ model_data = trait_data %>%
   mutate(ctmax_cent = scale(ctmax, center = T, scale = F)[,1],
          start_cent = scale(start_temp, center = T, scale = F)[,1])
 
-temp.model = lme4::lmer(data = model_data, 
-                ctmax ~ group_id * start_cent + (1|tube))
+temp.lm.model = lm(data = model_data, 
+                        ctmax ~ group_id * start_cent)
 
-#performance::check_model(temp.model)
+# temp.mixeff.model = lme4::lmer(data = model_data, 
+#                         ctmax ~ group_id * start_cent + (1|tube))
 ```
 
 ``` r
 # summary(temp.model)
 
-car::Anova(temp.model, type = "III")
-## Analysis of Deviance Table (Type III Wald chisquare tests)
-## 
-## Response: ctmax
-##                          Chisq Df Pr(>Chisq)    
-## (Intercept)         1.1036e+05  1     <2e-16 ***
-## group_id            3.6633e+02  2     <2e-16 ***
-## start_cent          1.9800e-02  1     0.8882    
-## group_id:start_cent 2.3605e+00  2     0.3072    
-## ---
-## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+anova_results = car::Anova(temp.lm.model, type = "III")
+
+anova_results %>%
+  knitr::kable(digits = 3, caption = "Type III ANOVA Results")
 ```
 
-``` r
+|                     |    Sum Sq |  Df |    F value | Pr(\>F) |
+|:--------------------|----------:|----:|-----------:|--------:|
+| (Intercept)         | 27773.605 |   1 | 117007.567 |   0.000 |
+| group_id            |    99.195 |   3 |    139.300 |   0.000 |
+| start_cent          |     0.005 |   1 |      0.021 |   0.885 |
+| group_id:start_cent |     1.099 |   3 |      1.544 |   0.208 |
+| Residuals           |    23.974 | 101 |         NA |      NA |
 
-emmeans::emmeans(temp.model, ~ group_id) %>% plot() + labs(x = "Marginal Mean (°C)",
-                                                        y = "Species") + theme_matt()
-```
-
-<img src="../Figures/markdown/unnamed-chunk-6-1.png" style="display: block; margin: auto;" />
-
-``` r
-ggplot(trait_data, aes(x = species, y = ctmax, fill = lab_acc)) +
-  geom_boxplot() +
-  geom_point(position = position_dodge(width = 0.75)) +
-  labs(x = "Species",
-       y = "CTmax (°C)") +
-  theme_matt()
-```
-
-<img src="../Figures/markdown/unnamed-chunk-7-1.png" style="display: block; margin: auto;" />
-
-Body size was measured for a subset of individuals after experiments.
-
-``` r
-
-trait_data %>%  
-  filter(!is.na(length)) %>% 
-  ggplot(aes(x = length, y = ctmax, colour = species)) + 
-  geom_point() + 
-  geom_smooth(method = "lm") + 
-  theme_matt() + 
-  theme(legend.position = "right")
-```
-
-<img src="../Figures/markdown/unnamed-chunk-8-1.png" style="display: block; margin: auto;" />
+Type III ANOVA Results
 
 ## References
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-cicchino2024" class="csl-entry">
 
@@ -232,9 +200,9 @@ Increased Climate Variability Among Populations of Tailed Frogs.”
 <div id="ref-faber" class="csl-entry">
 
 Faber, A., F. Møller, B. Ehlers, M. Ørsted, and J. Overgaard. n.d.
-“Separating Good from Bad a Methodological Assessment of the Critical
+*Separating Good from Bad a Methodological Assessment of the Critical
 Temperature That Separates Stressful and Permissive Temperatures in
-Ectotherms.”
+Ectotherms*.
 
 </div>
 
