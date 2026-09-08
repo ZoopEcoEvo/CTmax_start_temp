@@ -199,9 +199,6 @@ model_data = trait_data %>%
 temp.lm.model = lm(data = model_data, 
                         ctmax ~ group_id * start_cent)
 
-# temp.mixeff.model = lme4::lmer(data = model_data, 
-#                         ctmax ~ group_id * start_cent + (1|tube))
-
 ```
 
 ```{r ctmax-anova}

@@ -1,6 +1,6 @@
 Start temperature does not affect copepod CTmax
 ================
-2026-08-29
+2026-09-08
 
 - [Methods](#methods)
 - [Results](#results)
@@ -159,9 +159,6 @@ model_data = trait_data %>%
 
 temp.lm.model = lm(data = model_data, 
                         ctmax ~ group_id * start_cent)
-
-# temp.mixeff.model = lme4::lmer(data = model_data, 
-#                         ctmax ~ group_id * start_cent + (1|tube))
 ```
 
 ``` r
