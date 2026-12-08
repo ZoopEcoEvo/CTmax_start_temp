@@ -1,13 +1,13 @@
 ---
-title: "TITLE"
+title: "Starting temperature effects on the CTmax of widespread freshwater planktonic ectotherms"
 author:
-  - name: Author 1
+  - name: Taisiya Petrova
     affiliation: Place 1
-  - name: Author 2
+  - name: Lindsey Porter
     affiliation: Place 2
-  - name: Author 3
+  - name: Matthew Sasaki
     affiliation: Place 3
-abstract: "ABSTRACT HERE."
+abstract: "Critical thermal maxima (CTmax) measurements are a widely used metric in ectotherm research. CTmax assays expose animals to increased temperatures to gauge temperature at which loss of function (LOF) occurs, which can be a predictor for how a species may respond to warming temperatures. This is an important metric to consider as temperatures rise due to climate change. However, CTmax assay protocols can have a lot of variation in methodology, which can impact the CTmax measurements. Previous research in the field by Terblanche et al. showed that starting temperatures for assays had an effect on CTmax of tsetse flies, a species of terrestrial ectotherm. To test whether the effect carried over into aquatic environments, we tested two planktonic ectotherm species, Leptodiaptomus siciloides and Skistodiaptomus pallidus. Two populations of each species, one field and one lab-acclimated, were subject to six starting temperature treatments from 13-28C. We found that starting temperature did not have an effect on the CTmax of any population, but acclimation temperature had noticeable effects on CTmax."
 keywords:
   - keyword1
   - keyword2
@@ -63,11 +63,47 @@ library(here)
 
 # Introduction
 
+Copepods are marine planktonic crustaceans that can be found in practically all water bodies across the globe (Boxshall, 2008). As one of the most abundant organisms on the planet, copepods play important roles in planktonic ecosystems (Turner, 2004; Humes, 1994;). They make up the majority of biomass consumed by planktivorous fish and fish larvae (Turner, 2004; Pauly & Christensen 1995; Deschampes et al., 2024). Copepods serve as a trophic link between primary producers and consumers in this way, as they feed on phytoplankton and are fed upon by higher consumers (De-Young et al., 2004; Richardson, 2008). Due to this importance, changes in copepod abundance have effects that can be seen throughout marine ecosystems.
+
+Climate change has been found to have significant impacts on ectotherm populations over time (Deutsch et al., 2008; Richardson, 2008). Ectotherms without refuge from increasing temperatures will have the highest danger of heat death and reduced performance (Sunday et al., 2014). As the climate warms, aquatic environments will be impacted, and copepods have been found to have phenotypic trade-offs in warming conditions (Sasaki et al., 2021). Additionally, warmer water impacts copepod abundance, geographic distribution, and life-cycle timing (Richardson, 2008; Somero, 2010). Copepod vulnerability to warmer environmental conditions will drastically impact the success of aquatic communities (Richardson, 2008). Thermal tolerance can be defined as the range of temperatures an organism can withstand while maintaining fitness (Chasse et al., 2025). This is especially important in ectotherms that cannot maintain their own internal temperature (Chasse et al., 2025). One way to determine the thermal tolerance an organism can withstand is by determining the CTmax and CTmin (critical thermal minimum), which are the absolute highest and lowest temperatures that an organism can tolerate before a critical point (Ørsted, 2022). For copepods, LOF is used. These assays can help determine vulnerability of a population or species to a future change in conditions. 
+
+However, there are conditions that affect the CTmax of an organism. For marine ectotherms such as copepods, methodological frameworks for measuring CTmax have been developed (Kingsolver et al., 2018; Raby et al., 2025). It has also been shown that methodological variables had an effect on CTmax variation in aquatic ectotherms (Desforges et al., 2023; Raby et al., 2025). It has been shown that acclimation temperatures have an impact on thermal tolerance (Chasse et al., 2025). However, the effect of start temperature, the temperature that a CTmax experiment is started at, is unknown for copepods. For terrestrial insects (Terblanche et al., 2007) and tadpoles (Cicchino et al., 2023), it has been shown to affect the final CTmax. Whether this finding translates to marine planktonic ectotherms, such as copepods, has not been explored.
+
+Our study looks at how the CTmax of two species of copepod, *Skistodiaptomus pallidus* and *Leptodiaptomus siciloides*, two prolific copepod species found in a wide range (Torke, 2001; Beaver et al. 2019) in 4 different populations are affected by varying start temperatures. Overall, we aim to determine if starting temperature has a significant impact on CTmax in <!--# (freshwater?) --> copepods to determine whether it is a factor that needs to be accounted for in future copepod CTmax research.
+
 # Methods
+
+Four populations were subject to CTmax experiments: Centennial Park (lab reared), North Canal (field), Birch Run Pond (field),  and Birch Run Pond (lab reared). <!--# (Why were these sites chosen?)  --> Centennial Park and North Canal populations used *S. pallidus* copepods, while the Birch Run populations were *L. siciloides* copepods.\
+
+Population Location and Rearing Conditions
+
+*S. pallidus* cultures were collected from Centennial Park, Colorado <!--# (get field conditions) --> and North Canal, Lowell, Massachusetts with a 250um net at water temperatures of 25.3 ℃, mid-day in fair weather. The *L. siciloides* culture was collected from Birch Run Pond, New York <!--# (get field conditions) -->. North Canal was subject to CTmax at F0, Birch Run Pond culture was tested at F0 and F3, and Centennial Park was tested at F3+. Populations tested at the F3 generation and beyond were lab reared. These populations were kept at 16℃ in incubators. They were fed *Cryptomonas ozolini* and water changed weekly. 
+
+Experimental and CTmax Machine Design
+
+Each population was subject to 6 treatments of different starting temperatures of 13 ℃, 16 ℃, 19 ℃, 22 ℃, 25 ℃, and 28 ℃. Five nongravid females were used per treatment from each population to control for sex-specific effects (Vermandele et al. 2024). The CTmax machine consisted of a water bath, a test tube rack with 12 tubes, a heating element, and a pump for even heat distribution. 1 test tube was used per animal, and 1 held a thermometer. 2 liters of water were added to the water bath prior to starting an assay, and the temperature was adjusted to the treatment group’s temperature. 
+
+CTmax assay
+
+Animals were added to the test tubes when the temperature in the water bath reached their treatment temperature. The CTmax assay was done using a dynamic ramping protocol where the ramping rate started at 0.3 ℃ min⁻¹, and slowed to 0.1 ℃ min⁻¹ over time and as temperatures increased. Animals were observed for lack of response to stimuli, and taken out of the assay once loss of motor function was observed for 10 seconds. The thermometer reading at the time of loss of function for each animal was recorded into an assay datasheet and digitalized into a repo.
+
+For each population, collection of data was taken over 3 days, with 2 CTmax trials occurring per day. Field collected (F0) populations were maintained at their collection temperature, while lab reared (F3 and F3+) populations were maintained at 16 ℃.
 
 ## Statistical Analysis
 
+<!--# (get information on statistical analyses done) -->
+
 # Results
+
+We sampled 110 individuals from 4 populations of two species of aquatic ectotherms. Data of each temperature treatment was aligned to all others of the same population to observe trends across different treatments. Starting temperature treatments of 19 ℃ and 22 ℃ are excluded from the data of the *L. siciloides* field adapted population due to a power outage that occurred in the middle of those assays <!--# double check if this is true -->.
+
+Starting temperature effects
+
+In both species, the effects of starting temperature treatments were consistent. For different starting temperature treatments, no significant change was observed in response in all four populations (Fig. 1).
+
+Acclimation effects on CTmax
+
+Across all four populations, lab acclimated populations had a lower average CTmax than populations acclimated to field conditions. In *L. siciloides*, lab acclimated individuals on average had a CTmax lower by 0.5 ℃ than field adapted individuals across all comparable starting temperature treatments. For *S. pallidus*, the lab acclimated population had on average a CTmax lower by 1.5 ℃ than the field adapted population across all temperature treatments.
 
 ```{r}
 #| label: fig-example
@@ -89,21 +125,35 @@ knitr::kable(x = 1, # Replace 1 with whatever object you want included as a tabl
 
 # Discussion
 
+Through this study, we determined that start temperature does not affect CTmax values in two species of freshwater copepod, which goes against the findings of Terblanche et al. 2007. 
+
+There are a couple reasons start temperature does not affect the CTmax of copepods while terrestrial insects were affected. In Terblanche et al., 2007, the main reason start temperature is said to impact CTmax is due to the prolonged duration of the experiment. Lower start temperatures exposed the animals to a longer duration of heat stress. Additionally, as the animals did not have access to water throughout the trials, dehydration stress was higher in lower start temp experiments. As a result of start temperature, both of these factors influenced the final CTmax in tsetse flies. In copepods, start temperature did not affect the final CTmax. If the start temperature is set below a threshold that causes extreme stress for the animal, start temperature will not have an effect in copepods. Although the experiment duration is changed with start temperature (ie., longer for lower start temperatures and shorter for higher start temperatures), heat stress does not accumulate in the same way as in terrestrial ectotherms. All start temperature trials caused the same amount of stress for the copepods. As start temperatures were still in the survivable range, the final CTmax was not affected. In addition, as marine animals, dehydration stress was not present in any of the trials.
+
+However, acclimation does affect the final CTmax values. For *S. pallidus*, the field collected North Canal population was acclimated to 25.3 ℃, while the lab reared Centennial Park population was acclimated to 16 ℃. This resulted in the average CTmax value of the lab reared population to have a CTmax 1.5 ℃ lower on average than the field collected population (Fig. 1). The same pattern can be observed in the L. siciloides population, where the average CTmax was on average 0.5 ℃ lower for the lab reared population than the field population (Fig. 1).
+
+Some error occurred during the experiments. For the field collected North Canal population, the copepods were left at ambient room temperature for less than 24 hours before the 22 °C and 29 °C trials. As we demonstrated, acclimation has a significant impact on the final CTmax, but the results obtained for these trials resulted in no significant change in CTmax. Most likely, the copepods were not acclimated to room temperature for long enough to affect the final CTmax. This issue was resolved for the other trials, and did not occur for any other population. Additionally, start temperatures 19 °C and 22 °C were excluded for L. siciloides field population due to a power outage. 
+
+The thermal limits of copepods is often used as an indicator of the tolerance of marine ecosystems to rising temperatures. By determining what factors influence the CTmax value of these animals, further studies can conduct more effective experiments. Further, the emphasis on acclimation temperature being a driving force of CTmax gives insight into how copepods respond to temperature changes. A short change in temperature within a range that does not inflict stress will not put stress on copepods, but prolonged stress above that threshold will.
+
+Although our results showed no difference in CTmax, we cannot say whether this pattern is observable in other planktonic marine invertebrates. The number of species and trials also limits the scope of our results, and applying the same process to more species, both wild caught and lab reared, would increase the certainty in our results.
+
+```{=html}
 <!-- References are printed here, before the supplementary material.
      Move both blocks below together to put them somewhere else. -->
+```
 
 ```{=latex}
 \printreferences
 ```
 
-::: {.content-visible when-format="docx"}
+:::: {.content-visible when-format="docx"}
 {{< pagebreak >}}
 
 # References
 
 ::: {#refs}
 :::
-:::
+::::
 
 {{< pagebreak >}}
 
