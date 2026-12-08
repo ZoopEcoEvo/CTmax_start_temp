@@ -40,7 +40,7 @@ format:
           height: 32in,
           margin: 0.5in,                  // white border around the whole poster (print safety)
           columns: 3,
-          column-widths: (1fr, 1.5fr, 1fr),            // e.g. none or (1fr, 1.5fr, 1fr): relative widths, one per
+          column-widths: (1fr, 1.6fr, 1.3fr),            // e.g. none or (1fr, 1.5fr, 1fr): relative widths, one per
                                           // column (overrides `columns`; end each column
                                           // with {{< pagebreak >}}). none = equal widths.
           column-gap: 2em,                // space between columns
@@ -62,7 +62,7 @@ format:
           list-spacing: 0.9em,            // space between top-level bullets
           sublist-spacing: 0.5em,         // space between a bullet and its sub-bullets
           hyphenate: false,               // true = split long words across lines with a hyphen
-          justify: true,                  // false = ragged right edge (no stretched word gaps)
+          justify: false,                  // false = ragged right edge (no stretched word gaps)
           titlebox-height: 15%,
           column-line: none, // alternatively:  (thickness: 1mm, dash: (4mm, 3mm)),
           // Logos are set in the `logos` chunk just below the YAML header.
@@ -239,6 +239,8 @@ execute:
 # is deleted after the PDF is made, so nothing is saved next to this file.
 
 library(tidyverse)
+library(lme4)
+library(lmerTest)
 
 logos <- c(
   left  = "https://raw.githubusercontent.com/ZoopEcoEvo/lab_utilities/main/lab_logos/text_logo_white.png",
@@ -297,6 +299,8 @@ cat("```\n")
 
 # Central Question
 
+\
+
 **Does starting temperature have an effect on the CTmax of aquatic organisms?**
 
 \
@@ -309,22 +313,14 @@ Higher starting temperatures will result in higher CTmax temperatures <!--# can 
 
 # Results
 
-Linear mixed effects model indicates no effect of start temperature on CTmax in either species.
-
 ```{r}
 
 data <- read.csv(file = "https://raw.githubusercontent.com/ZoopEcoEvo/CTmax_start_temp/refs/heads/main/Output/Output_data/trait_data.csv") %>% 
   filter(ctmax > 34.5)
 
-data %>% 
-  count(species, lab_acc) %>% 
-  select('Species' = species, "Lab. Acclim." = lab_acc, "Sample Size" = n) %>% 
-  knitr::kable(align = "c")
-
 ```
 
 ```{r morefigs, out.width='100%', fig.align='center', fig.cap='Upper thermal limit measurements for *L. siciloides* and *S. pallidus*. Thermal limits were measured either directly after collection (no lab. acclimation) or after rearing >2 generations under laboratory conditions. CTmax assays were initiated at different starting temperatures.', fig.height=5}
-
 
 ggplot(data,aes(x=start_temp, y = ctmax)) + 
   facet_grid(lab_acc~species) + 
@@ -337,9 +333,38 @@ ggplot(data,aes(x=start_temp, y = ctmax)) +
 
 ```
 
+\
+
+::: {layout="[60, 40]"}
+::: {#first-column}
+```{r}
+#| echo: false
+
+model_data = data |> 
+  mutate(group = paste(species, lab_acc))
+
+
+model = lmer(data = model_data, 
+             ctmax ~ start_temp * group + (1|tube))
+
+car::Anova(model, type = "III") |> knitr::kable(digits = 2)
+
+```
+:::
+
+::: {#second-column}
+**Table 1:** Linear mixed effects model indicates no effect of start temperature on CTmax in either species.
+:::
+:::
+
+
+
 {{< pagebreak >}}
 
 # Methods
+
+\
+
 
 ![](exp_schematic.png){width="85%"}
 
