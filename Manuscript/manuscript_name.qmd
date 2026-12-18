@@ -152,6 +152,49 @@ Although our results showed no difference in CTmax, we cannot say whether this p
 # References
 
 ::: {#refs}
+1.  Beaver, J. R., Tausz, C. E., Renicker, T. R., & Ordosch, D. M. (2019). (PDF) distributions and range expansions of rare or invasive species of planktonic calanoid copepods (copepoda: Calanoida) within lakes and reservoirs in the continental United States. ResearchGate. <https://www.researchgate.net/publication/333613876_Distributions_and_range_expansions_of_rare_or_invasive_species_of_planktonic_calanoid_copepods_Copepoda_Calanoida_within_lakes_and_reservoirs_in_the_continental_United_States>
+
+2.  Boxshall, G. A., & Defaye, D. (2008). Global diversity of copepods (Crustacea: Copepoda) in freshwater. Hydrobiologia, 595(1), 195–207. <https://doi.org/10.1007/s10750-007-9014-4>
+
+3.  Chasse, S. D., Stewart, E. M. C., & Raby, G. D. (2025). Repeatability of critical thermal maximum (CTmax) in two freshwater ectotherms across contexts. Journal of Thermal Biology, 127, 104049. <https://doi.org/10.1016/j.jtherbio.2025.104049>
+
+4.  Cicchino, A. S., Shah, A. A., Forester, B. R., Dunham, J.  B., Poff, N. L., Ghalambor, C. K., & Funk, W. C. (2023.) Acclimation Capacity of Critical Thermal Maximum Varies among Populations: Consequences for Estimates of Vulnerability. Ecosphere 14(11): e4691.[ https://doi. org/10. 1002/ecs2. 4691](https://doi.org/10.1002/ecs2.4691)
+
+5.  Deschamps, M. M., Boersma, M., Meunier, C. L., Kirstein, I. V., Wiltshire, K. H., & Di Pane, J. (2024). Major shift in the copepod functional community of the southern North Sea and potential environmental drivers. ICES Journal of Marine Science, 81(3), 540–552. <https://doi.org/10.1093/icesjms/fsad160>
+
+6.  Desforges, J. E. , Birnie-Gauvin, K. , Jutfelt, F. , Gilmour, K. M. , Eliason, E. J. , Dressler, T. L. , McKenzie, D. J. , Bates, A. E. , Lawrence, M. J. , Fangue, N. , & Cooke, S. J. (2023). The ecological relevance of critical thermal maxima methodology for fishes. Journal of Fish Biology, 102(5), 1000–1016. [https://doi. org/10. 1111/jfb. 15368](https://doi.org/10.1111/jfb.15368)
+
+7.  Deutsch, C. A., Tewksbury,  J. J., Huey, R. B., Sheldon, K. S., Ghalambor, C. K., Haak, D. C., & Martin, P. R. (2008). Impacts of climate warming on terrestrial ectotherms across latitude, Proc. Natl. Acad. Sci. U.S.A. 105 (18) 6668-6672, <https://doi.org/10.1073/pnas.0709472105>
+
+8.  Humes, A. G. (1994). How many copepods? In F. D. Ferrari & B. P. Bradley (Eds.), Ecology and Morphology of Copepods (pp. 1–7). Springer Netherlands. <https://doi.org/10.1007/978-94-017-1347-4_1>
+
+9.  Kingsolver, J. G., & Umbanhowar, J. (2018). The analysis and interpretation of critical temperatures \| Journal of Experimental Biology \| the company of Biologists. Journal of Experimental Biology. <https://journals.biologists.com/jeb/article/221/12/jeb167858/33821/The-analysis-and-interpretation-of-critical> 
+
+10. Ørsted, M., Jørgensen, L. B., & Overgaard, J. (2022). Finding the right thermal limit: A framework to reconcile ecological, physiological and methodological aspects of CTmax in ectotherms. Journal of Experimental Biology, 225(19), jeb244514. <https://doi.org/10.1242/jeb.244514>
+
+11. Pauly, D., & Christensen, V. (1995). Primary production required to sustain global fisheries. 374.
+
+12. Raby, G. D., Morgan, R., Andreassen, A. H., Stewart, E. M. C., De Bonville, J., Hoots, E. C., Kuchenmüller, L., Metz, M., Rowsey, L. E., Green, L., Griffin, R. A., Martin, S., Reid, H. B., Ern, R., Åsheim, E. R., Cowan, Z. L., Leeuwis, R. H. J., Blewett, T. A., Speers-Roesch, B., … Jutfelt, F. (2025). Measuring critical thermal maximum in aquatic ectotherms: A practical guide. Methods in Ecology and Evolution, 16, 2208–2228.[ https://doi. org/10. 1111/2041-210X. 70103](https://doi.org/10.1111/2041-210X.70103) 
+
+13. Richardson, A. J. (2008). In hot water: Zooplankton and climate change. ICES Journal of Marine Science, 65(3), 279–295. <https://doi.org/10.1093/icesjms/fsn028>
+
+14. Sasaki, M. C. , & Dam, H. G. (2021). Negative relationship between thermal tolerance and plasticity in tolerance emerges during experimental evolution in a widespread marine invertebrate. Evolutionary Applications, 14, 2114–2123.[ https://doi. org/10. 1111/eva. 13270](https://doi.org/10.1111/eva.13270)
+
+15. Somero, G. N. (2010). The physiology of climate change: How potentials for acclimatization and genetic adaptation will determine ‘winners’ and ‘losers.’ Journal of Experimental Biology, 213(6), 912–920. <https://doi.org/10.1242/jeb.037473>
+
+16. Sunday, J. M., Bates, A. E., Kearney, M. R., Colwell, R. K., Dulvy, N. K., Longino, J. T. & Huey, R. B. (2014). Thermal-safety margins and the necessity of thermoregulatory behavior across latitude and elevation, Proc. Natl. Acad. Sci. U.S.A. 111 (15) 5610-5615, <https://doi.org/10.1073/pnas.1316145111> 
+
+17. Terblanche, J. S., Deere, J. A., Clusella-Trullas, S., Janion, C., & Chown, S. L. (2007). Critical thermal limits depend on methodological context. Proceedings of the Royal Society B: Biological Sciences, 274(1628), 2935–2943. <https://doi.org/10.1098/rspb.2007.0985>
+
+18. Torke, B. (2001). The distribution of calanoid copepods in the plankton of Wisconsin Lakes \| Hydrobiologia \| Springer Nature Link. Springer Nature. <https://link.springer.com/article/10.1023/A:1013185916287> 
+
+19. Turner, J. (2004). The importance of small planktonic copepods and their roles in pelagic marine food webs. In Zoological Studies (Vol. 43, p. 266).
+
+20. Vermandele, F., Sasaki, M., Winkler, G., Dam, H., Madeira, D. and Calosi, P. (2024), When the Going Gets Tough, the Females Get Going: Sex-Specific Physiological Responses to Simultaneous Exposure to Hypoxia and Marine Heatwave Events in a Ubiquitous Copepod. Glob Change Biol, 30: e17553.[ https://doi. org/10. 1111/gcb. 17553](https://doi.org/10.1111/gcb.17553)
+
+21. Figure out how to get access to Angiletta 2009
+
+22. (Lindsey this could be helpful for LOE, see if you can figure out how to access this article) <https://link.springer.com/article/10.1007/BF00005481>
 :::
 ::::
 
